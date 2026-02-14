@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Валентинка 💘</title>
+  <style>
+    :root{
+      --bg:#0b0b12;
+      --text:#f6f6ff;
+      --muted:#b8b8d9;
+      --accent:#ff4d7d;
+      --violet:#7b5cff;
+
+      --wine:#5a0a1f;
+      --burgundy:#7a0f2c;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+      padding:clamp(14px, 4vw, 24px);
+
+      background:
+        radial-gradient(900px 520px at 18% 20%, rgba(122,15,44,.42), transparent 62%),
+        radial-gradient(820px 520px at 78% 72%, rgba(90,10,31,.40), transparent 62%),
+        radial-gradient(700px 420px at 70% 15%, rgba(255,77,125,.18), transparent 60%),
+        radial-gradient(700px 420px at 25% 80%, rgba(123,92,255,.12), transparent 60%),
+        var(--bg);
+    }
+
+    .card{
+      width:min(560px,100%);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:24px;
+      padding:clamp(18px, 4vw, 28px) clamp(16px, 3.6vw, 22px);
+      box-shadow: 0 20px 80px rgba(0,0,0,.55);
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+    }
+
+    h1{margin:0 0 10px; font-size:28px}
+    p{margin:0 0 14px; color:var(--muted); line-height:1.55}
+
+    .heart{
+      width:96px; height:96px;
+      margin:12px auto 18px;
+      display:block;
+      filter: drop-shadow(0 10px 30px rgba(255,77,125,.35));
+      animation: beat 1.1s infinite ease-in-out;
+    }
+    @keyframes beat{0%,100%{transform:scale(1)} 50%{transform:scale(1.08)}}
+
+    .stage{
+      position:relative;
+      width:min(520px, 100%);
+      height:190px;
+      margin:0 auto;
+    }
+
+    button{
+      appearance:none;
+      padding:20px 28px;
+      border-radius:14px;
+      font-weight:800;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color:var(--text);
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, left .12s ease, top .12s ease, opacity .18s ease;
+      will-change: transform, left, top;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* ✅ важное: обе кнопки от центра */
+    #yesBtn{
+      background: linear-gradient(90deg, rgba(255,77,125,.95), rgba(255,120,170,.85));
+      border:1px solid rgba(255,77,125,.35);
+      color:#120713;
+      box-shadow: 0 12px 30px rgba(255,77,125,.18);
+      position:absolute;
+      left:50%;
+      top:35px;
+      transform: translateX(-115%) scale(1); /* слева от центра */
+    }
+
+    #noBtn{
+      position:absolute;
+      left:50%;
+      top:35px;
+      transform: translateX(15%); /* справа от центра */
+    }
+    #noBtn:hover{background: rgba(255,255,255,.12)}
+
+    .msg{
+      margin-top:10px;
+      font-size:14px;
+      color:var(--muted);
+      min-height:22px;
+    }
+
+    .pulse{ animation: pulse .18s ease-out; }
+    @keyframes pulse{
+      0%{transform:translateX(-115%) scale(var(--s))}
+      50%{transform:translateX(-115%) scale(calc(var(--s) + .10))}
+      100%{transform:translateX(-115%) scale(var(--s))}
+    }
+
+    .screen{ transition: opacity .22s ease, transform .22s ease; }
+    .hidden{
+      opacity:0;
+      transform: translateY(8px);
+      pointer-events:none;
+      position:absolute;
+      inset:28px 22px 18px;
+    }
+    .shown{ opacity:1; transform: translateY(0); position:relative; }
+
+    .successGif{
+      width:min(360px, 100%);
+      border-radius:18px;
+      margin:14px auto 12px;
+      display:block;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    .successTitle{margin-top:6px; font-size:22px; color:var(--text)}
+    .small{font-size:12px; opacity:.85}
+
+    /* ✅ Мобилка: уменьшаем всё аккуратно */
+    @media (max-width: 420px){
+      h1{font-size:22px}
+      p{font-size:14px}
+      .heart{width:78px; height:78px; margin:10px auto 14px}
+      .stage{height:170px}
+      button{padding:14px 18px; border-radius:12px}
+      #yesBtn, #noBtn{top:28px}
+      .successTitle{font-size:18px}
+    }
+
+    @media (max-width: 360px){
+      .stage{height:160px}
+      button{padding:12px 16px}
+      #yesBtn{transform: translateX(-112%) scale(1)}
+      #noBtn{transform: translateX(12%)}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+
+    <div id="screen1" class="screen shown">
+      <h1>Натусик, будешь моей валентинкой?</h1>
+      <p>Выбирай аккуратно 🙂</p>
+
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="rgba(255,77,125,.95)"
+          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+
+      <div class="stage" id="stage">
+        <button id="yesBtn">Да 💞</button>
+        <button id="noBtn">Нет 🙃</button>
+      </div>
+
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div id="screen2" class="screen hidden">
+      <h1 class="successTitle">Ура! Я знал, что ты правильно ответишь)</h1>
+
+      <img class="successGif" src="bunnies.gif" alt="Целующиеся зайчики" />
+
+      <p style="margin-top:10px;">Ну всё. Теперь официально: ты моя валентинка 🫶</p>
+      <p class="small" id="gifHint" style="display:none;">
+        Если гифка не грузится — положи bunnies.gif рядом с index.html и укажи src="bunnies.gif".
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    const stage   = document.getElementById("stage");
+    const yesBtn  = document.getElementById("yesBtn");
+    const noBtn   = document.getElementById("noBtn");
+    const msg     = document.getElementById("msg");
+
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+
+    let scale = 1;
+    let noClicks = 0;
+    let runAwayEnabled = false;
+
+    const RUN_AFTER = 3;
+    const GROW_STEP = 0.48;
+    const MAX_SCALE = 3.6;
+
+    function switchToSuccess(){
+      screen1.classList.remove("shown");
+      screen1.classList.add("hidden");
+      screen2.classList.remove("hidden");
+      screen2.classList.add("shown");
+    }
+
+    function getPos(e){
+      const r = stage.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      return {x,y};
+    }
+
+    function enableRunMode(){
+      if(runAwayEnabled) return;
+      runAwayEnabled = true;
+
+      const s = stage.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+      noBtn.style.transform = "none";
+      noBtn.style.left = `${b.left - s.left}px`;
+      noBtn.style.top  = `${b.top  - s.top }px`;
+    }
+
+    function moveNoAway(fromX, fromY){
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const btnW = btnRect.width, btnH = btnRect.height;
+
+      const padding = 10;
+      const maxX = stageRect.width  - btnW - padding;
+      const maxY = stageRect.height - btnH - padding;
+
+      let best = null, bestScore = -1;
+
+      for(let i=0;i<22;i++){
+        const x = padding + Math.random()*maxX;
+        const y = padding + Math.random()*maxY;
+
+        const dx = (x + btnW/2) - fromX;
+        const dy = (y + btnH/2) - fromY;
+        const dist2 = dx*dx + dy*dy;
+
+        const yesRect = yesBtn.getBoundingClientRect();
+        const yesX = (yesRect.left - stageRect.left) + yesRect.width/2;
+        const yesY = (yesRect.top  - stageRect.top ) + yesRect.height/2;
+        const dx2 = (x + btnW/2) - yesX;
+        const dy2 = (y + btnH/2) - yesY;
+        const distYes2 = dx2*dx2 + dy2*dy2;
+
+        const score = dist2 + 0.35*distYes2;
+        if(score > bestScore){ bestScore = score; best = {x,y}; }
+      }
+
+      if(best){
+        noBtn.style.left = `${best.x}px`;
+        noBtn.style.top  = `${best.y}px`;
+      }
+    }
+
+    function growYes(){
+      scale = Math.min(MAX_SCALE, scale + GROW_STEP);
+      yesBtn.style.setProperty("--s", scale.toFixed(2));
+      yesBtn.style.transform = `translateX(-115%) scale(${scale})`;
+
+      yesBtn.classList.remove("pulse");
+      void yesBtn.offsetWidth;
+      yesBtn.classList.add("pulse");
+    }
+
+    yesBtn.addEventListener("click", () => switchToSuccess());
+
+    noBtn.addEventListener("click", (e) => {
+      noClicks += 1;
+      growYes();
+
+      if(noClicks >= RUN_AFTER){
+        enableRunMode();
+        const pos = getPos(e);
+        moveNoAway(pos.x, pos.y);
+      }
+
+      const phrases = [
+        "Хмм… точно нет? 🙂",
+        "Подумай ещё раз 🙃",
+        "Окей… после следующего «Нет» будет сложно 😈",
+        "Ну вот, теперь «Нет» убегает 😌",
+        "Ты почти сдалась 👀"
+      ];
+      msg.textContent = phrases[Math.min(phrases.length - 1, noClicks - 1)];
+    });
+
+    function onMove(e){
+      if(!runAwayEnabled) return;
+      const pos = getPos(e);
+
+      const s = stage.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+      const cx = (b.left - s.left) + b.width/2;
+      const cy = (b.top  - s.top ) + b.height/2;
+
+      const dist = Math.hypot(cx - pos.x, cy - pos.y);
+      if(dist < 95) moveNoAway(pos.x, pos.y);
+    }
+
+    stage.addEventListener("mousemove", onMove);
+    stage.addEventListener("touchmove", onMove, {passive:true});
+    stage.addEventListener("touchstart", onMove, {passive:true});
+  </script>
+</body>
+</html>
